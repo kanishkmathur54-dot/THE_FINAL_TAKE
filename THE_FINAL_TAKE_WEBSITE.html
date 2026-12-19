@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c0718">
+<meta name="description" content="The Final Take — Class X Batch Ending Party.">
+<meta property="og:title" content="The Final Take | Class X Batch Ending Party">
+<meta property="og:description" content="One last scene. A thousand memories. Forever our story.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎬%3C/text%3E%3C/svg%3E">
+<title>The Final Take | Class X Batch Ending Party</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,600;0,800;1,500&family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0718;--plum:#2a1250;--gold:#e8c374;--hi:#fff0c2;--text:#f5f1fa;--mute:#b9aecd;--serif:'Bodoni Moda',Didot,Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:radial-gradient(90% 50% at 80% 0,var(--plum),transparent),radial-gradient(80% 40% at 0 60%,#1d0d3a,transparent),var(--bg);color:var(--text);font:300 17px/1.6 Outfit,system-ui,sans-serif;overflow-x:hidden}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:0}
+nav,main,footer{position:relative;z-index:1}
+h1,h2,h3{font-family:var(--serif);line-height:1.1}
+h2{font-size:clamp(2rem,8vw,3rem);text-align:center;margin-bottom:28px}
+/* shine plays 4 short passes then rests: far cheaper than an endless text repaint */
+.gold{background:linear-gradient(100deg,#b8893b,var(--hi),var(--gold),#b8893b);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s ease-in-out 4 alternate}
+@keyframes shine{to{background-position:-250% 0}}
+
+/* scroll progress + back to top + toast */
+#prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:40;background:linear-gradient(90deg,#b8893b,var(--hi));transform:scaleX(0);transform-origin:0 50%}
+#top{position:fixed;right:16px;bottom:16px;width:46px;height:46px;margin:0;padding:0;z-index:6;opacity:0;visibility:hidden;transform:translateY(12px);transition:.3s}
+#top.on{opacity:1;visibility:visible;transform:none}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);opacity:0;background:var(--gold);color:#23123f;font-weight:700;padding:10px 20px;border-radius:30px;z-index:60;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:safe center;gap:4px;padding:10px 8px;background:#0c0718f5;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;color:var(--mute);text-decoration:none;padding:8px 12px;border-radius:30px;font-size:.88rem;transition:.25s}
+nav a:hover,nav a.on{color:var(--hi);background:#e8c3741f}
+section{max-width:900px;margin:auto;padding:64px 20px}
+section+section:before{content:"";display:block;height:14px;margin:-64px auto 56px;max-width:320px;background:repeating-linear-gradient(90deg,var(--gold) 0 10px,transparent 10px 20px);opacity:.35;-webkit-mask:linear-gradient(90deg,transparent,#000,transparent);mask:linear-gradient(90deg,transparent,#000,transparent)}
+.hero{min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+h1{font-size:clamp(3.6rem,19vw,9rem);font-weight:800}
+h1 span{display:block}
+.tag{font:italic 500 1.25rem var(--serif);max-width:420px;margin:22px auto}
+.hosts{color:var(--mute)}.hosts b{color:var(--gold);font-weight:500}
+.btn{display:inline-block;border:1px solid var(--gold);background:linear-gradient(120deg,var(--hi),var(--gold),#b8893b);color:#23123f;font:700 1rem Outfit,system-ui,sans-serif;padding:14px 30px;border-radius:40px;text-decoration:none;cursor:pointer;margin:8px;transition:transform .15s,box-shadow .3s}
+.btn.ghost{background:none;color:var(--hi)}
+.btn:hover{box-shadow:0 0 28px #e8c37466}
+button:active,a:active{transform:scale(.94)}
+:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+.scroll{margin-top:34px;width:24px;height:38px;border:2px solid var(--gold);border-radius:20px;position:relative}
+.scroll:after{content:"";position:absolute;left:8px;top:6px;width:4px;height:8px;border-radius:4px;background:var(--gold);animation:drop 1.6s infinite}
+@keyframes drop{to{transform:translateY(16px);opacity:0}}
+.glass{background:linear-gradient(150deg,#ffffff14,#ffffff05);border:1px solid #e8c37440;border-radius:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.card{padding:22px 16px;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.card i{display:block;font-style:normal;font-size:2rem;transition:transform .35s}
+.card:hover i,.card.open i{transform:scale(1.2) rotate(-8deg)}
+.card strong{display:block;font:600 1.2rem var(--serif);color:var(--hi)}
+.card small{display:block;max-height:0;overflow:hidden;color:var(--mute);font-size:.9rem;transition:max-height .35s}
+.card.open small{max-height:120px}
+.hint{text-align:center;color:var(--mute);margin:-18px 0 24px}
+.center{text-align:center}
+.box{padding:36px 22px;text-align:center;max-width:520px;margin:auto}
+.big{font:600 1.5rem var(--serif);color:var(--hi);min-height:5em;display:flex;align-items:center;justify-content:center}
+.pop{animation:pop .5s}@keyframes pop{from{transform:scale(.7);opacity:0}}
+.dress{font-size:4rem}
+dl{max-width:560px;margin:auto;padding:8px 22px}
+dl div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px dashed #e8c37455}
+dl div:last-child{border:0}dt{color:var(--mute)}dd{color:var(--hi);text-align:right;font-weight:500;overflow-wrap:anywhere}
+footer{text-align:center;padding:50px 20px;color:var(--mute);border-top:1px solid #e8c37433}
+
+/* ticker */
+.ticker{overflow:hidden;white-space:nowrap;border-block:1px solid #e8c37433;background:#ffffff08;padding:12px 0;position:relative;z-index:1}
+.track{display:inline-block;animation:mq 30s linear infinite;will-change:transform}
+.track span{font:italic 500 1.05rem var(--serif);color:var(--gold);padding-right:2rem}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* countdown + stats */
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:520px;margin:auto}
+.cd div{padding:16px 4px;border-radius:16px;border:1px solid #e8c37440;background:#ffffff0d}
+.cd b{display:block;font:800 clamp(1.8rem,9vw,3rem)/1.1 var(--serif);color:var(--hi);font-variant-numeric:tabular-nums}
+.cd small{color:var(--mute);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin-top:36px}
+.stat{padding:18px 8px;text-align:center}
+.stat b{display:block;font:800 2.4rem/1.2 var(--serif);color:var(--hi)}
+.stat span{color:var(--mute);font-size:.85rem}
+
+/* schedule */
+.tl{list-style:none;max-width:560px;margin:auto;position:relative;padding-left:32px}
+.tl:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--gold),transparent)}
+.tl li{position:relative;margin-bottom:14px;padding:14px 16px}
+.tl li:before{content:"";position:absolute;left:-29px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px #e8c37433}
+.tl time{font-size:.78rem;color:var(--gold);letter-spacing:.1em;text-transform:uppercase}
+.tl h3{font-size:1.15rem;color:var(--hi)}.tl p{color:var(--mute);font-size:.92rem}
+
+/* faq */
+.faq{max-width:620px;margin:auto}
+details{padding:0 18px;margin-bottom:10px}
+summary{cursor:pointer;padding:16px 0;font:600 1.05rem var(--serif);color:var(--hi);list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--gold);transition:transform .25s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{padding:0 0 16px;color:var(--mute)}
+
+#loader{position:fixed;inset:0;z-index:20;background:radial-gradient(circle,var(--plum),var(--bg) 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;animation:bye .8s 4s forwards;transition:opacity .6s,visibility .6s}
+#loader h2{font-size:clamp(2.6rem,12vw,5rem);margin:0;text-shadow:0 0 30px #e8c37455;animation:rise 1s both}
+#loader p{animation:rise 1s .3s both}
+#loader .names{font:italic 500 1.5rem var(--serif);color:var(--hi);text-shadow:0 0 18px var(--gold);margin-top:22px}
+.bar{width:220px;height:3px;background:#ffffff22;margin:28px}.bar div{height:100%;background:var(--gold);animation:fill 3.6s ease-in-out both}
+@keyframes fill{from{width:0}to{width:100%}}
+@keyframes rise{from{opacity:0;transform:translateY(20px);letter-spacing:.08em}}
+@keyframes bye{to{opacity:0;visibility:hidden}}
+#loader.done{opacity:0;visibility:hidden}
+#ring{position:fixed;left:0;top:0;width:30px;height:30px;margin:-15px;border:1px solid var(--gold);border-radius:50%;pointer-events:none;z-index:30;display:none;transition:width .2s,height .2s,margin .2s}
+#ring.big-ring{width:48px;height:48px;margin:-24px;min-height:0}
+@media(pointer:fine){#ring{display:block}}
+.poll{padding:20px;max-width:520px;margin:0 auto 14px;border:1px solid #e8c37440}
+.poll h3{color:var(--hi);margin-bottom:12px}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:var(--text);background:none;border:1px solid #ffffff2e;border-radius:12px;padding:13px 14px;margin-top:8px;cursor:pointer;transition:.2s}
+.opt[aria-pressed=true]{border-color:var(--gold);background:#e8c3742b;color:var(--hi)}
+.opt[aria-pressed=true]:after{content:" ✓";float:right}
+[hidden]{display:none!important}
+.urge{color:var(--hi);font-weight:700;border:1px dashed var(--gold);border-radius:14px;padding:12px;margin-bottom:26px;animation:glow 2s ease-in-out 6 alternate}
+@keyframes glow{to{box-shadow:0 0 26px #e8c37480}}
+.passes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.pass{position:relative;overflow:hidden;padding:30px 20px;border-radius:24px;border:1px solid var(--gold);background:linear-gradient(160deg,#4a2285,#190c33 70%);transition:transform .3s}
+.pass:before,.pass:after{content:"";position:absolute;top:62%;width:28px;height:28px;border-radius:50%;background:var(--bg);border:1px solid var(--gold);left:-15px}
+.pass:after{left:auto;right:-15px}
+.early{box-shadow:0 0 40px #e8c37440}.early:hover{transform:translateY(-6px) rotate(-.6deg)}
+.pass h3{font-size:1.7rem;margin:14px 0 4px}
+.tagp{display:inline-block;font-size:.85rem;font-weight:700;border-radius:20px;padding:4px 14px;background:var(--gold);color:#23123f}
+.price{font:800 4.2rem/1.2 var(--serif)}
+.locked{border-color:#ffffff30;background:#ffffff0a;color:var(--mute)}
+.locked .tagp{background:#ffffff22;color:var(--text)}
+.pass .btn{margin-top:22px}.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}
+
+#book,#vbook{position:fixed;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;margin:0;border:0;padding:0;overflow:hidden;color:var(--text);background:radial-gradient(circle at 50% 20%,#3b1a70,var(--bg) 70%)}
+#book[open],#vbook[open]{animation:iris .9s cubic-bezier(.7,0,.2,1) both}
+@keyframes iris{from{clip-path:circle(0 at var(--x,50%) var(--y,50%))}to{clip-path:circle(150% at var(--x,50%) var(--y,50%))}}
+#book:before,#vbook:before{content:"";position:absolute;left:50%;top:20%;width:160vmax;height:160vmax;margin:-80vmax;background:repeating-conic-gradient(#e8c37418 0 7deg,transparent 7deg 20deg);animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#fx{position:absolute;inset:0;z-index:2}
+.stage{position:relative;z-index:1;height:100%;overflow-y:auto;padding:70px 18px 40px;text-align:center;perspective:900px}
+.curtain{position:absolute;top:0;bottom:0;width:51%;z-index:3;pointer-events:none;background:repeating-linear-gradient(90deg,#5a0f2e 0 22px,#8d1c45 38px,#5a0f2e 56px);box-shadow:0 0 40px #000;animation:part 1.3s .7s cubic-bezier(.8,0,.2,1) both}
+.curtain.l{left:0;--to:-105%}.curtain.r{right:0;--to:105%}
+@keyframes part{to{transform:translateX(var(--to)) skewY(4deg)}}
+.clap{font-size:4.5rem;animation:clap 1s 1.6s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes clap{from{opacity:0;transform:translateY(-160px) rotate(-200deg) scale(3)}}
+.stage h2{margin:6px 0;animation:zoom 1s 1.9s both}
+@keyframes zoom{from{opacity:0;letter-spacing:.4em;filter:blur(14px)}}
+.sub{animation:zoom .8s 2.1s both}
+.nums{list-style:none;max-width:440px;margin:26px auto}
+.nums li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px;padding:14px;border:1px solid var(--gold);border-radius:18px;background:linear-gradient(110deg,#2a1250 40%,#6b47a8 50%,#2a1250 60%);background-size:300% 100%;animation:flip .9s cubic-bezier(.2,1.4,.4,1) both,sweep 3.5s linear 4;animation-delay:calc(2.3s + var(--n)*.25s),calc(var(--n)*.3s);transition:translate .2s,box-shadow .2s}
+.nums li:hover{translate:0 -4px;box-shadow:0 0 28px #e8c37466}
+@keyframes flip{from{opacity:0;transform:translateZ(-300px) rotateX(-110deg)}}
+@keyframes sweep{from{background-position:100% 0}to{background-position:-50% 0}}
+.nums b{flex:1 1 140px;text-align:left;font:600 1.2rem var(--serif);color:var(--hi)}
+.nums a,.nums .cp{color:var(--hi);text-decoration:none;font:inherit;font-size:.85rem;border:1px solid #e8c37480;border-radius:20px;padding:6px 10px;background:none;cursor:pointer}
+#shut{position:absolute;top:14px;right:14px;z-index:4;margin:0;padding:8px 18px}
+#vback{position:absolute;top:14px;left:14px;z-index:4;margin:0;padding:8px 18px}
+#vbook .stage{padding-top:76px}
+
+.wide{display:block;width:100%;max-width:560px;margin:0 auto;padding:20px 24px;font-size:1.1rem}
+#snd{position:fixed;left:16px;bottom:16px;width:46px;height:46px;margin:0;padding:0;z-index:6;font-size:1.2rem;background:#0c0718e6}
+
+/* power saving: pause every animation when the tab is hidden; lighter look on weaker devices */
+.paused *,.paused *:before,.paused *:after{animation-play-state:paused!important}
+.lite nav{backdrop-filter:none;background:#0c0718f2}
+.lite .gold,.lite .urge,.lite .track,.lite #book:before,.lite #vbook:before{animation:none}
+.lite .nums li{animation:flip .6s both}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}#loader{animation-delay:1s}.curtain{display:none}.stage *{animation-delay:0s!important}.track{animation:none}}
+</style>
+</head>
+<body>
+<div id="loader">
+  <h2 class="gold">THE FINAL TAKE</h2>
+  <p>CLASS X BATCH ENDING PARTY</p>
+  <p class="names">Hosted by <span data-k="hosts"></span></p>
+  <div class="bar"><div></div></div>
+  <button class="btn ghost" id="skip">Skip intro</button>
+</div>
+<canvas id="dust"></canvas><div id="ring"></div>
+<nav aria-label="Sections"><a href="#home">Home</a><a href="#passes">Passes</a><a href="#countdown">Countdown</a><a href="#party">Party</a><a href="#schedule">Schedule</a><a href="#surprise">Surprise</a><a href="#dress">Dress</a><a href="#vote">Vote</a><a href="#details">Details</a><a href="#faq">FAQ</a></nav>
+<main>
+<section class="hero" id="home">
+  <p>You’re invited ✦ Class X Batch Ending Party</p>
+  <h1 class="gold"><span>THE FINAL</span><span>TAKE</span></h1>
+  <p class="tag">“One last scene. A thousand memories. Forever our story.”</p>
+  <p class="hosts">Hosted by <b data-k="hosts"></b></p>
+  <div><a class="btn" href="#passes">Get Early Bird ₹449</a><a class="btn ghost" href="#party">Explore the night</a></div>
+  <div class="scroll" aria-hidden="true"></div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="track"><span>✦ CLASS X ✦ BATCH ENDING PARTY ✦ THE FINAL TAKE ✦ LIGHTS · CAMERA · FAREWELL ✦ ONE LAST SCENE ✦</span><span>✦ CLASS X ✦ BATCH ENDING PARTY ✦ THE FINAL TAKE ✦ LIGHTS · CAMERA · FAREWELL ✦ ONE LAST SCENE ✦</span><span>✦ CLASS X ✦ BATCH ENDING PARTY ✦ THE FINAL TAKE ✦ LIGHTS · CAMERA · FAREWELL ✦ ONE LAST SCENE ✦</span><span>✦ CLASS X ✦ BATCH ENDING PARTY ✦ THE FINAL TAKE ✦ LIGHTS · CAMERA · FAREWELL ✦ ONE LAST SCENE ✦</span></div></div>
+
+<section id="passes" class="rv center">
+  <h2>Choose your pass</h2>
+  <p class="urge">🔥 Grab Early Bird passes quickly!!! Or passes will get expensive!!</p>
+  <div class="passes">
+    <article class="pass early"><span class="tagp">Available now</span><h3>Early Bird Pass</h3><div class="price gold">₹449</div><p>Save ₹100 on the regular price</p><button class="btn" id="grab">Grab my Early Bird pass</button></article>
+    <article class="pass locked"><span class="tagp">🔒 Not available now</span><h3>Regular Pass</h3><div class="price">₹549</div><p>Regular passes are not available right now.</p><button class="btn ghost" disabled>Not available yet</button></article>
+  </div>
+</section>
+
+<section id="countdown" class="rv center">
+  <h2>The countdown</h2>
+  <div class="glass box" style="max-width:600px">
+    <div class="cd" id="cdgrid" hidden><div><b id="cd-d">00</b><small>Days</small></div><div><b id="cd-h">00</b><small>Hours</small></div><div><b id="cd-m">00</b><small>Mins</small></div><div><b id="cd-s">00</b><small>Secs</small></div></div>
+    <p class="big" id="cdmsg" style="min-height:3em">🎞️ The date drops soon. Stay tuned!</p>
+  </div>
+  <div class="stats" id="stats">
+    <div class="glass stat"><b data-n="4">4</b><span>Hosts</span></div>
+    <div class="glass stat"><b data-n="6">6</b><span>Highlights</span></div>
+    <div class="glass stat"><b data-n="1">1</b><span>Unforgettable night</span></div>
+    <div class="glass stat"><b>∞</b><span>Memories</span></div>
+  </div>
+</section>
+
+<section id="party" class="rv">
+  <h2>What’s waiting for you?</h2><p class="hint">The night’s highlights. Tap a card.</p>
+  <div class="grid" id="cards"></div>
+</section>
+
+<section id="schedule" class="rv">
+  <h2>The night’s schedule</h2><p class="hint">Exact timings will be updated here.</p>
+  <ol class="tl" id="tl"></ol>
+</section>
+
+<section id="surprise" class="rv">
+  <h2>A little surprise</h2>
+  <div class="glass box"><div class="big" id="secret" aria-live="polite">🎁 Something is hiding here…</div><button class="btn" id="reveal">Reveal it</button></div>
+</section>
+<section id="special" class="rv">
+  <h2>The Class X Special</h2><p class="hint">Which role do you play in our batch movie?</p>
+  <div class="glass box"><div class="big" id="role" aria-live="polite">🎬 Lights, camera, Class X!</div><button class="btn" id="cast">Cast me</button></div>
+</section>
+<section id="dress" class="rv center">
+  <h2>Dress code</h2>
+  <div class="glass box"><div class="dress">🤵 ✨ 👗</div><div class="big" data-k="dress"></div><p>Your red-carpet moment. Come as your best self.</p></div>
+</section>
+
+<section id="vote" class="rv">
+  <p class="center"><button class="btn wide" id="votego">🗳️ Go to the vote section</button></p>
+</section>
+<section id="details" class="rv">
+  <h2>Save the details</h2>
+  <dl class="glass">
+    <div><dt>📅 Date</dt><dd data-k="date"></dd></div>
+    <div><dt>🕖 Starts</dt><dd data-k="time"></dd></div>
+    <div><dt>📍 Venue</dt><dd data-k="venue"></dd></div>
+    <div><dt>👔 Dress code</dt><dd data-k="dress"></dd></div>
+    <div><dt>🎤 Hosts</dt><dd data-k="hosts"></dd></div>
+  </dl>
+  <p class="center"><button class="btn" id="cal" disabled>📅 Add to calendar (date TBA)</button><a class="btn ghost" id="map" target="_blank" rel="noopener" hidden>📍 Open in Maps</a><button class="btn ghost share">Share invite</button></p>
+</section>
+
+<section id="faq" class="rv">
+  <h2>Good to know</h2>
+  <div class="faq">
+    <details class="glass"><summary>How do I get my Early Bird pass?</summary><p>Tap “Grab my Early Bird pass” and call or WhatsApp any of the four numbers shown. The Early Bird price is ₹449.</p></details>
+    <details class="glass"><summary>When will the date and venue be announced?</summary><p>The hosts will share them as soon as they are final, and this page will be updated.</p></details>
+    <details class="glass"><summary>Will Regular passes be available?</summary><p>Regular passes are ₹549 and are not available right now. Early Bird saves you ₹100.</p></details>
+    <details class="glass"><summary>How do I vote on games and venue?</summary><p>Scroll to “Cast your vote”, pick one option in each poll and send it to the hosts on WhatsApp.</p></details>
+  </div>
+</section>
+</main>
+<footer><h3 class="gold">The final bell. The final take.</h3><p>Made for the Class X crew ✦ See you there</p><button class="btn ghost share">Share this invite</button><a class="btn ghost" href="#home">Back to top</a></footer>
+<button class="btn ghost" id="snd" aria-label="Sound on or off" aria-pressed="true">🔊</button>
+<button class="btn" id="top" aria-label="Back to top">↑</button>
+<div id="toast" role="status"></div>
+
+<dialog id="book" aria-labelledby="bt">
+<div class="curtain l"></div><div class="curtain r"></div><canvas id="fx"></canvas>
+<button class="btn ghost" id="shut">Close ✕</button>
+<div class="stage"><div class="clap" aria-hidden="true">🎬</div><h2 class="gold" id="bt">Your Early Bird Pass</h2>
+<p class="sub">₹449. Call or WhatsApp any of these numbers to get yours.</p><ul class="nums" id="nums"></ul></div>
+</dialog>
+<dialog id="vbook" aria-labelledby="vt">
+<div class="curtain l"></div><div class="curtain r"></div>
+<button class="btn ghost" id="vback">← Back to main page</button>
+<div class="stage"><div class="clap" aria-hidden="true">🗳️</div><h2 class="gold" id="vt">Cast your vote</h2>
+<p class="sub">Pick one in each, then send it to the hosts on WhatsApp.</p>
+<div id="polls"></div>
+<p class="center"><button class="btn" id="send">Send my vote</button></p>
+<p class="center" id="msg" role="status"></p>
+<p class="center"><button class="btn ghost" id="vback2">← Back to main page</button></p></div>
+</dialog>
+<script>
+// ✏️ EDIT YOUR PARTY DETAILS HERE
+// iso = event start for the countdown + calendar, e.g. "2026-12-27T19:00:00+05:30". Leave "" until the date is final.
+const PARTY={hosts:"Rudra, Kanishk, Sanidhya & Shivansh",date:"To be announced",time:"To be announced",venue:"To be announced",dress:"To be announced",
+iso:"",map:"",
+surprise:"🤫 The real surprise is still under wraps. Stay tuned!"};
+// ✏️ Schedule: [emoji, title, description, time]
+const SCHEDULE=[["🎟️","Doors open","Red-carpet arrivals and photos","Time TBA"],["🎬","Opening act","The curtain rises on our batch","Time TBA"],["🎮","Games & fun","Your votes decide the games","Time TBA"],["🍕","Food break","Fuel up for the dance floor","Time TBA"],["🎧","DJ night","Dance till the last take","Time TBA"],["🥹","The Final Take","One last scene for Class X","Time TBA"]];
+const NUMS=["9530149684","9521284762","8824378824","7340237896"];
+
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+
+/* sound effects: synthesized live with the Web Audio API (no audio files, tiny memory, starts after the first tap) */
+const sfx=(()=>{let ctx,mg,nb,on=true,T=[];
+  try{on=localStorage.getItem('tft-snd')!=='0'}catch(e){}
+  const init=()=>{if(ctx){if(ctx.state==='suspended')ctx.resume();return}const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ctx=new A();mg=ctx.createGain();mg.gain.value=.22;mg.connect(ctx.destination)};
+  const tone=(f,d,type='sine',v=.4,d0=0,f2)=>{if(!on||!ctx)return;const t=ctx.currentTime+d0,o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(mg);o.start(t);o.stop(t+d+.03)};
+  const noise=(d,v,fq,d0=0,type='lowpass',fq2)=>{if(!on||!ctx)return;if(!nb){nb=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);const a=nb.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}const t=ctx.currentTime+d0,s=ctx.createBufferSource(),fl=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=nb;fl.type=type;fl.frequency.setValueAtTime(fq,t);if(fq2)fl.frequency.exponentialRampToValueAtTime(fq2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(fl);fl.connect(g);g.connect(mg);s.start(t);s.stop(t+d+.03)};
+  const o={
+    get on(){return on},
+    init,
+    set(v){on=v;try{localStorage.setItem('tft-snd',v?'1':'0')}catch(e){}if(v)init()},
+    click(){tone(900,.07,'square',.17,0,600);tone(1800,.05,'square',.06)},
+    tick(){tone(1600,.04,'square',.1)},
+    pop(){tone(480,.1,'sine',.4,0,900)},
+    ding(){tone(1320,.4,'sine',.3);tone(1980,.3,'sine',.12,.02)},
+    sparkle(){[1047,1319,1568,2093].forEach((f,i)=>tone(f,.28,'triangle',.28,i*.07))},
+    clack(){noise(.07,.9,2500,0,'highpass');tone(200,.1,'square',.3,0,80)},
+    cast(){[0,.06,.12,.17,.21,.24].forEach(d=>tone(1500,.04,'square',.09,d));tone(700,.15,'sine',.35,.3,1400);o.sparkle2()},
+    sparkle2(){[1319,1760].forEach((f,i)=>tone(f,.25,'triangle',.2,.38+i*.08))},
+    whoosh(){noise(.7,.4,300,0,'bandpass',3500)},
+    fanfare(d=0){[[523,.16,0],[659,.16,.16],[784,.16,.32],[1047,.7,.5]].forEach(([f,l,t])=>{tone(f,l+.1,'sawtooth',.16,d+t);tone(f*2,l+.1,'square',.05,d+t)})},
+    boom(){noise(.55,.7,900,0,'lowpass',70);tone(130,.45,'sine',.5,0,40);noise(.25,.2,5000,.14,'highpass')},
+    chime(){[784,988,1319].forEach((f,i)=>tone(f,.45,'sine',.3,i*.1))},
+    buzz(){tone(170,.22,'sawtooth',.22,0,110)},
+    later(fn,ms){T.push(setTimeout(fn,ms))},
+    clear(){T.forEach(clearTimeout);T=[]}
+  };
+  ['pointerdown','keydown'].forEach(ev=>addEventListener(ev,init,{once:true,capture:true}));
+  document.addEventListener('visibilitychange',()=>{if(!ctx)return;document.hidden?ctx.suspend():ctx.resume()});
+  return o})();
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const lite=(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||!!(navigator.connection&&navigator.connection.saveData);
+if(lite)document.documentElement.classList.add('lite');
+$$('[data-k]').forEach(e=>e.textContent=PARTY[e.dataset.k]);
+$('#skip').onclick=()=>$('#loader').classList.add('done');
+setTimeout(()=>{const l=$('#loader');if(l)l.remove()},5200); // free the intro layer
+
+let tt;function toast(t){sfx.ding();const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
+
+[["🎧","DJ","Beats for the dance floor. Lineup to be announced."],["🎶","Music","The songs we’ll remember. Playlist coming soon."],["🍕","Food","The menu will be shared here."],["🎮","Games","Friendly chaos. Games to be announced."],["🎭","Entertainment","Performances to be announced."],["🎉","Surprises","No spoilers yet."]].forEach(([i,t,d])=>{
+  const b=document.createElement('button');b.className='card glass';b.setAttribute('aria-expanded','false');
+  b.innerHTML=`<i>${i}</i><strong>${t}</strong><small>${d}</small>`;
+  b.onclick=()=>b.setAttribute('aria-expanded',b.classList.toggle('open'));
+  $('#cards').append(b)});
+
+$('#tl').innerHTML=SCHEDULE.map(([i,t,d,tm])=>`<li class="glass"><time>${tm}</time><h3>${i} ${t}</h3><p>${d}</p></li>`).join('');
+
+function show(el,text){el.textContent=text;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
+let isOpen=false;
+$('#reveal').onclick=e=>{isOpen=!isOpen;show($('#secret'),isOpen?PARTY.surprise:"🎁 Something is hiding here…");e.target.textContent=isOpen?"Hide it":"Reveal it";if(isOpen)burst()};
+const roles=["📸 The Memory Keeper: 400 photos, zero deleted.","😂 The Comic Relief: every class needs one.","📚 The Lifesaver: shared notes the night before.","💃 The Dance Floor Star: first in, last out.","🤫 The Backbencher Legend: saw everything, said nothing.","🧠 The Director: always has a plan."];
+let last=-1;
+$('#cast').onclick=e=>{let n;do{n=Math.random()*roles.length|0}while(n===last);last=n;show($('#role'),roles[n]);e.target.textContent="Recast me"};
+
+/* reveal + active nav + stat counters (observers only, no scroll polling) */
+if('IntersectionObserver'in window){
+  document.documentElement.classList.add('js');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');const a=$(`nav a[href="#${e.target.id}"]`);if(a||e.target.id==='home'){$$('nav a').forEach(x=>x.classList.toggle('on',x===a))}}}),{rootMargin:'-20% 0px -40%'});
+  $$('section').forEach(s=>io.observe(s));
+  const so=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;so.disconnect();
+    $$('#stats [data-n]').forEach(el=>{const n=+el.dataset.n,t0=performance.now();(function s(t){const k=Math.min((t-t0)/1200,1);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(s)})(t0)})}),{threshold:.4});
+  so.observe($('#stats'))}
+
+/* countdown: one tiny update per second, skipped while the tab is hidden */
+if(PARTY.iso&&!isNaN(new Date(PARTY.iso))){
+  const el={d:$('#cd-d'),h:$('#cd-h'),m:$('#cd-m'),s:$('#cd-s')};let T;
+  const tick=()=>{const t=new Date(PARTY.iso)-Date.now();
+    if(t<=0){$('#cdgrid').hidden=true;$('#cdmsg').hidden=false;$('#cdmsg').textContent='🎬 It’s showtime! The Final Take is live.';clearInterval(T);return}
+    const v={d:t/864e5|0,h:t/36e5%24|0,m:t/6e4%60|0,s:t/1e3%60|0};
+    for(const k in v){const s=String(v[k]).padStart(2,'0');if(el[k].textContent!==s)el[k].textContent=s}};
+  $('#cdgrid').hidden=false;$('#cdmsg').hidden=true;tick();T=setInterval(()=>{if(!document.hidden)tick()},1000);
+  const cal=$('#cal');cal.disabled=false;cal.textContent='📅 Add to calendar';
+  cal.onclick=()=>{const d=new Date(PARTY.iso),e=new Date(+d+4*36e5),f=t=>t.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z',esc=s=>s.replace(/([,;])/g,'\\$1');
+    const s=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The Final Take//EN','BEGIN:VEVENT','UID:tft-'+f(d)+'@finaltake','DTSTAMP:'+f(new Date()),'DTSTART:'+f(d),'DTEND:'+f(e),'SUMMARY:The Final Take | Class X Batch Ending Party','LOCATION:'+esc(PARTY.venue),'DESCRIPTION:'+esc('Hosted by '+PARTY.hosts),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/calendar'}));a.download='the-final-take.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Calendar file ready')}}
+if(PARTY.map){const m=$('#map');m.href=PARTY.map;m.hidden=false}
+
+/* share */
+$$('.share,#details .btn.ghost:not(#map)').forEach(b=>{if(b.id==='map')return;b.onclick=async()=>{
+  const d={title:'The Final Take | Class X Batch Ending Party',text:'You’re invited to The Final Take! 🎬',url:location.href};
+  try{if(navigator.share){await navigator.share(d)}else{await navigator.clipboard.writeText(location.href);toast('Link copied')}}catch(e){if(e&&e.name!=='AbortError')toast('Copy the link from your browser bar')}}});
+
+/* voting */
+const POLLS={Venue:["Venue option 1","Venue option 2","Venue option 3"],Games:["Musical chairs","Dumb charades","Truth or dare","Treasure hunt"]};
+let picks={};try{picks=JSON.parse(localStorage.getItem('tft-votes'))||{}}catch(e){}
+for(const [name,list] of Object.entries(POLLS)){
+  const box=document.createElement('div');box.className='poll glass';box.innerHTML=`<h3>${name}</h3>`;
+  list.forEach(o=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.setAttribute('aria-pressed',picks[name]===o);
+    b.onclick=()=>{picks[name]=o;box.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));try{localStorage.setItem('tft-votes',JSON.stringify(picks))}catch(e){}};
+    box.append(b)});
+  $('#polls').append(box)}
+$('#send').onclick=()=>{
+  const missing=Object.keys(POLLS).filter(k=>!POLLS[k].includes(picks[k]));
+  if(missing.length){sfx.buzz();$('#msg').textContent='Still to pick: '+missing.join(', ');return}
+  sfx.chime();$('#msg').textContent='Opening WhatsApp. Press send there to count your vote.';
+  open_('https://wa.me/?text='+encodeURIComponent('My vote for The Final Take:\n'+Object.keys(POLLS).map(k=>k+': '+picks[k]).join('\n')))};
+const open_=u=>{const w=window.open(u,'_blank');if(w)w.opener=null;else location.href=u};
+
+/* pass dialog */
+const MSG=encodeURIComponent('Hi! I want an Early Bird Pass (₹449) for The Final Take.');
+$('#nums').innerHTML=NUMS.map((n,i)=>`<li style="--n:${i}"><b>${i+1}. ${n}</b><a href="tel:+91${n}">Call</a><a href="https://wa.me/91${n}?text=${MSG}" target="_blank" rel="noopener">WhatsApp</a><button class="cp" data-n="${n}">Copy</button></li>`).join('');
+$('#nums').onclick=async e=>{const b=e.target.closest('.cp');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.n);toast('Number copied')}catch(x){toast(b.dataset.n)}};
+
+const book=$('#book'),fx=$('#fx'),f=fx.getContext('2d');let raf,timer;
+function fireworks(){fx.width=innerWidth;fx.height=innerHeight;let p=[],t=0;const N=lite?40:70;
+  const boom=(X,Y)=>{sfx.boom();const h=[45,330,270,50][Math.random()*4|0];for(let i=0;i<N;i++){const a=Math.random()*6.283,v=Math.random()*6+1;p.push({x:X,y:Y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,h})}};
+  (function tick(){f.clearRect(0,0,fx.width,fx.height);if(t%30===0&&t<240)boom(Math.random()*fx.width,Math.random()*fx.height*.55);t++;
+    p=p.filter(q=>(q.l-=.014)>0);for(const q of p){q.x+=q.vx*=.97;q.y+=q.vy=q.vy*.97+.07;f.globalAlpha=q.l;f.strokeStyle=`hsl(${q.h} 90% 70%)`;f.lineWidth=2.5;f.beginPath();f.moveTo(q.x,q.y);f.lineTo(q.x-q.vx*3,q.y-q.vy*3);f.stroke()}
+    if(t<240||p.length)raf=requestAnimationFrame(tick)})()}
+$('#grab').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();
+  book.style.setProperty('--x',r.left+r.width/2+'px');book.style.setProperty('--y',r.top+r.height/2+'px');
+  book.showModal();document.body.style.overflow='hidden';dust.stop();
+  if(!calm)timer=setTimeout(fireworks,1500)};
+$('#shut').onclick=()=>book.close();
+book.onclose=()=>{sfx.clear();clearTimeout(timer);cancelAnimationFrame(raf);f.clearRect(0,0,fx.width,fx.height);document.body.style.overflow='';dust.start()};
+
+/* gold dust: 30fps cap, paused when tab hidden or pass dialog open, fewer specks on weaker devices */
+const c=$('#dust'),x=c.getContext('2d');
+const rnd=Math.random;let bits=[],conf=[];
+function size(){c.width=innerWidth;c.height=innerHeight}size();
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(size,150)});
+for(let i=0;i<(lite?8:20);i++)bits.push({x:rnd()*c.width,y:rnd()*c.height,vy:-.15-rnd()*.25,r:rnd()*1.8+.5});
+function burst(){if(calm)return;for(let i=0;i<(lite?25:55);i++)conf.push({x:c.width/2,y:c.height/2,vx:rnd()*8-4,vy:rnd()*8-5,l:70})}
+function render(){x.clearRect(0,0,c.width,c.height);x.fillStyle='#e8c374';x.globalAlpha=.6;
+  for(const p of bits){p.y+=p.vy;if(p.y<0)p.y=c.height;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}
+  if(conf.length){conf=conf.filter(p=>--p.l>0);for(const p of conf){p.x+=p.vx;p.y+=p.vy;x.beginPath();x.arc(p.x,p.y,3,0,7);x.fill()}}}
+const dust=(()=>{let on=false,t0=0;
+  const loop=t=>{if(!on)return;requestAnimationFrame(loop);if(t-t0<33)return;t0=t;render()};
+  return{start(){if(calm||on||document.hidden||book.open||$('#vbook').open)return;on=true;requestAnimationFrame(loop)},stop(){on=false}}})();
+render();dust.start();
+document.addEventListener('visibilitychange',()=>{document.documentElement.classList.toggle('paused',document.hidden);document.hidden?dust.stop():dust.start()});
+
+/* scroll progress + back-to-top: one passive listener, throttled to animation frames */
+const topb=$('#top');
+if('IntersectionObserver'in window)new IntersectionObserver(es=>topb.classList.toggle('on',!es[0].isIntersecting)).observe($('#home'));
+topb.onclick=()=>scrollTo({top:0});
+
+/* gentle 3D tilt on the Early Bird pass (mouse devices only) */
+if(matchMedia('(pointer:fine)').matches&&!calm&&!lite){const p=$('.early');let r3;
+  p.addEventListener('pointermove',e=>{const b=p.getBoundingClientRect(),px=(e.clientX-b.left)/b.width-.5,py=(e.clientY-b.top)/b.height-.5;cancelAnimationFrame(r3);r3=requestAnimationFrame(()=>p.style.transform=`perspective(700px) rotateY(${px*10}deg) rotateX(${-py*10}deg)`)});
+  p.addEventListener('pointerleave',()=>{cancelAnimationFrame(r3);p.style.transform=''})}
+
+const vbook=$('#vbook');
+$('#votego').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();
+  vbook.style.setProperty('--x',r.left+r.width/2+'px');vbook.style.setProperty('--y',r.top+r.height/2+'px');
+  vbook.showModal();document.body.style.overflow='hidden';dust.stop()};
+$('#vback').onclick=$('#vback2').onclick=()=>vbook.close();
+vbook.onclose=()=>{sfx.clear();document.body.style.overflow='';dust.start()};
+/* sound hooks: one delegated listener, runs after each button's own handler */
+document.addEventListener('click',e=>{const t=e.target.closest('button,a,summary');if(!t){sfx.click();return}if(t.id==='snd'||t.disabled)return;const id=t.id,cl=t.classList;
+  if(id==='grab'){sfx.whoosh();sfx.fanfare(.2);sfx.later(()=>sfx.clack(),2100);for(let i=0;i<4;i++)sfx.later(()=>sfx.tick(),2450+i*250);sfx.later(()=>sfx.ding(),3500)}
+  else if(id==='reveal')isOpen?sfx.sparkle():sfx.click();
+  else if(id==='cast')sfx.cast();
+  else if(id==='send'||cl.contains('cp'))return;
+  else if(id==='votego'){sfx.whoosh();sfx.later(()=>sfx.sparkle(),1900)}
+  else if(id==='skip'||id==='vback'||id==='vback2')sfx.whoosh();
+  else if(cl.contains('opt')||cl.contains('card')||id==='top'||t.closest('nav'))sfx.pop();
+  else sfx.click()});
+const sb=$('#snd'),sbSync=()=>{sb.textContent=sfx.on?'🔊':'🔇';sb.setAttribute('aria-pressed',sfx.on)};sbSync();
+sb.onclick=()=>{sfx.set(!sfx.on);sbSync();if(sfx.on)sfx.ding()};
+
+const ring=$('#ring');
+if(matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;ring.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;ring.classList.toggle('big-ring',!!e.target.closest('a,button'))},{passive:true});
+</script>
+</body>
+</html>
